@@ -1,0 +1,104 @@
+:root {
+  --pine: #12312b;
+  --pine-line: #2d5148;
+  --mist: #dfe9e4;
+  --sun: #ffc93c;
+  --paper: #ffffff;
+  --ink: #14231f;
+  --display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+  --body: 'Barlow', system-ui, sans-serif;
+
+  --aic-font: var(--body);
+  --aic-ink: var(--ink);
+  --aic-muted: #51635d;
+  --aic-border: #cbd8d2;
+  --aic-accent: #17604f;
+  --aic-radius: 10px;
+  --aic-inline-height: min(680px, calc(100svh - 120px));
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--pine);
+  color: var(--mist);
+  font: 400 17px/1.5 var(--body);
+}
+
+.notice {
+  margin: 0;
+  padding: 8px 20px;
+  background: var(--sun);
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+  text-align: center;
+}
+
+main {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 480px);
+  gap: clamp(32px, 6vw, 96px);
+  align-items: center;
+  width: min(1180px, 100%);
+  margin: 0 auto;
+  padding: 32px 24px;
+}
+
+.brand { margin: 0 0 20px; color: var(--sun); font-weight: 600; }
+
+h1 {
+  margin: 0;
+  max-width: 12ch;
+  color: var(--paper);
+  font: 700 clamp(48px, 7vw, 88px)/0.95 var(--display);
+  text-wrap: balance;
+}
+
+.lead { max-width: 44ch; margin: 20px 0 36px; font-size: 19px; }
+
+h2 { margin: 0 0 4px; color: var(--paper); font: 600 24px/1.2 var(--display); }
+
+.board { margin: 0; padding: 0; list-style: none; }
+
+.board li {
+  display: grid;
+  grid-template-columns: 1fr 72px 64px;
+  gap: 12px;
+  align-items: baseline;
+  padding: 11px 0;
+  border-bottom: 1px solid var(--pine-line);
+}
+
+.board .name { color: var(--paper); font-weight: 500; }
+.board .time, .board .price { text-align: right; font-variant-numeric: tabular-nums; }
+.board .price { color: var(--sun); font: 700 24px/1 var(--display); }
+
+.rule { margin: 14px 0 0; font-size: 15px; }
+
+.ask { min-width: 0; }
+aiconnect-chat { display: block; min-height: 480px; }
+
+/* The cards chat.js draws under an answer. */
+.times { display: grid; gap: 10px; margin: 10px 0 0; padding: 0; list-style: none; color: var(--ink); font-size: 15px; }
+.times li { display: grid; grid-template-columns: 92px 1fr; gap: 8px; }
+.times b { font-weight: 600; }
+.times .slots { display: flex; flex-wrap: wrap; gap: 6px; }
+.times .slot { padding: 2px 9px; border: 1px solid var(--aic-border); border-radius: 6px; font-variant-numeric: tabular-nums; }
+.ticket { margin-top: 10px; padding: 14px 16px; border-radius: 10px; background: var(--pine); color: var(--mist); }
+.ticket strong { display: block; color: var(--paper); font: 700 24px/1.1 var(--display); }
+.ticket small { display: block; margin-top: 6px; color: var(--sun); font-size: 14px; }
+
+footer { padding: 16px 24px 24px; font-size: 15px; text-align: center; }
+footer a { color: var(--paper); }
+:focus-visible { outline: 3px solid var(--sun); outline-offset: 3px; }
+
+@media (max-width: 860px) {
+  main { grid-template-columns: minmax(0, 1fr); padding: 28px 16px; }
+  .lead { margin-bottom: 28px; }
+}

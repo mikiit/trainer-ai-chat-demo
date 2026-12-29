@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Northside Training (demo)</title>
+    <meta name="description" content="A demo training studio. Ask the chat for prices and free times." />
+    <meta name="robots" content="noindex" />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" />
+    <link rel="stylesheet" href="/style.css" />
+    <script src="/chat.js" defer></script>
+    <!-- The TensorPass site key is public and works only on this domain and on localhost. -->
+    <script src="https://cdn.jsdelivr.net/npm/@tensorpass/aiconnect-elements@0.1.30/dist/aiconnect-elements.js" data-site-key="tpk_MazjTMN0KQymwnfRXPIXAgOo" defer></script>
+  </head>
+  <body>
+    <p class="notice">Demo site. Northside is not a real studio, and no booking is stored.</p>
+    <main>
+      <section class="studio">
+        <p class="brand">Northside Training</p>
+        <h1>Train before work, or after it.</h1>
+        <p class="lead">One-to-one and duo sessions in Belgrade, Monday to Saturday. Ask the chat what is free this week.</p>
+        <h2 id="prices">Sessions</h2>
+        <ul class="board" aria-labelledby="prices">
+          <li><span class="name">Intro session</span><span class="time">45 min</span><span class="price">Free</span></li>
+          <li><span class="name">Personal training</span><span class="time">60 min</span><span class="price">€35</span></li>
+          <li><span class="name">Duo training</span><span class="time">60 min</span><span class="price">€50</span></li>
+          <li><span class="name">Pack of 10 personal sessions</span><span class="time">90 days</span><span class="price">€300</span></li>
+        </ul>
+        <p class="rule">Cancel free up to 24 hours before. Closed on Sunday.</p>
+      </section>
+      <section class="ask" aria-label="Ask the studio">
+        <aiconnect-chat
+          variant="inline"
+          mcp="/api/mcp"
+          approval="ask"
+          credit
+          heading="Ask Northside"
+          intro="What would you like to know?"
+          placeholder="Ask about prices or free times"
+          suggestions='["What is free tomorrow evening?", "How much is it for two people?", "Can I cancel on the same day?"]'
+          tool-labels='{"list_sessions": "Reading sessions and prices", "find_free_times": "Checking free times", "request_booking": "Requesting the time"}'
+          system="You are the assistant of Northside Training, a demo personal training studio in Belgrade. Answer only from the tools. Call list_sessions for prices, lengths, cancellation, payment and the address. Call find_free_times for any question about availability, and use the date it returns as today. When the visitor has picked a session and a time, call request_booking, then say plainly that this is a demo and nothing was stored. Never ask for a name, an email or a phone number. Do not give medical advice: for pain or an injury, tell the visitor to see a doctor first. Answer in the visitor's language, in one to three short sentences."></aiconnect-chat>
+        <noscript>The chat needs JavaScript. Prices are in the list on this page.</noscript>
+      </section>
+    </main>
+    <footer>Built by <a href="https://wizflowdev.com">Miroslav Marković</a> with <a href="https://github.com/tensorpass/aiconnect">AI Connect</a>, Netlify Functions and Claude Code.</footer>
+  </body>
+</html>
